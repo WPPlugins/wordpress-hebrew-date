@@ -2,7 +2,7 @@
 Tags: hebrew, date, jewish
 Requires at least: 2.0
 Tested up to: 2.8.4
-Stable tag: 0.2
+Stable tag: 0.3.1
 
 Convert dates in wordpress to Hebrew dates.
 
@@ -22,10 +22,12 @@ The plugin preview Hebrew date in date of post and date of comments.
 1. Example
 
 == Changelog ==
+= 0.3.1 =
+* fix bug that prevent display of the hebrew date at post date.
 = 0.3 =
 * Add support in function "the_time".
 * Fix bug in comments manger.
 = 0.2 =
 * the Gregorian date  by setting of theme.
-* Preview hebrew date of today.
+* display hebrew date of today.
 
