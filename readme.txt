@@ -1,8 +1,8 @@
-=== Plugin Name ===
+=== Wordpress Hebrew Date ===
 Tags: hebrew, date, jewish
 Requires at least: 2.0
-Tested up to: 2.8.4
-Stable tag: 0.3.1
+Tested up to: 2.9
+Stable tag: 0.3.2
 
 Convert dates in wordpress to Hebrew dates.
 
@@ -22,6 +22,9 @@ The plugin preview Hebrew date in date of post and date of comments.
 1. Example
 
 == Changelog ==
+= 0.3.2 =
+* fix bug in drafts window in admin panel.
+* improved display hebrew date of today.
 = 0.3.1 =
 * fix bug that prevent display of the hebrew date at post date.
 = 0.3 =
