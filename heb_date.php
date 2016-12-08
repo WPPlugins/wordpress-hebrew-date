@@ -3,7 +3,7 @@
 Plugin Name: Wordpress Hebrew Date
 Plugin URI: http://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 1.3.1
+Version: 1.3.2
 Author: Hatul
 Author URI: http://hatul.info
 License: GPL http://www.gnu.org/copyleft/gpl.html
@@ -29,8 +29,8 @@ function hebDate($sDate) {
   $sHebDate=str_replace(array('אדר ב', 'אדר א'), array('אדרב', 'אדרא'), $sHebDate);
   list($sJewDay,$sJewMonth,$sJewYear)=explode(' ',$sHebDate);
   if ($sJewMonth=="חשון") $sJewMonth="מרחשון";
-  if (($sJewMonth == "אדר" || $sJewMonth == "אדרא'") && hasLeapYear($juldate)) $sJewMonth='אדר א׳';
-  if ($sJewMonth == "אדרב" || $sJewMonth == "אדרב'") $sJewMonth = "אדר ב׳";
+  if (($sJewMonth == "אדר" || $sJewMonth == "אדרא'" || $sJewMonth == "'אדרא") && hasLeapYear($juldate)) $sJewMonth='אדר א׳';
+  if ($sJewMonth == "אדרב" || $sJewMonth == "אדרב'" || $sJewMonth == "'אדרב") $sJewMonth = "אדר ב׳";
   $sJewMonth="ב".$sJewMonth;
   if (get_option('hebdate_hide_alafim')==1) $sJewYear= str_replace("ה'",'',$sJewYear);
   $sHebDate=$sJewDay.' '.$sJewMonth.' '.$sJewYear;
@@ -106,7 +106,7 @@ function hebdate_options() {
 	foreach($formats as $format){
 	?>
 	<input type="radio" name="hebdate_format" value="<?php echo($format) ?>" <?php if(hebdate_format()==$format) echo('checked="checked"'); ?>/><?php echo(format($format,hebdate($example),mysql2date(get_option('date_format'), $example)));?><br/><?php } ?>
-	<input type="radio" name="hebdate_format" value="custom" id="hebdate_format_custom_radio" <?php if(get_option('hebdate_format')=='custom') echo('checked="checked"'); ?>/><?php _e('Custom:')?> 
+	<input type="radio" name="hebdate_format" value="custom" id="hebdate_format_custom_radio" <?php if(get_option('hebdate_format')=='custom') echo('checked="checked"'); ?>/><?php _e('Custom:')?>
 <input type="text" name="hebdate_format_custom" value="<?php echo(hebdate_format());?>" onfocus="hebdate_format_custom_radio.checked=true" size="10" dir="ltr"/> <?php echo(format(hebdate_format(),hebdate($example),mysql2date(get_option('date_format'), $example)));?><br/>
 	<p><?php _e('Use "heb" for Hebrew date and "greg" for Gregorian date. Click &#8220;Save Changes&#8221; to update sample output.','hebdate')?><br/>
 	<?php printf(__('The Gregorian date format able to change in %s.','hebdate'),'<a href="options-general.php">'.__('General Settings').'</a>');?></p>
@@ -128,7 +128,7 @@ function hebdate_options() {
 	<tr valign="top">
 	<th scope="row"><?php _e('Sunset','hebdate')?></th>
 	<td>
-	<input type="checkbox" name="hebdate_sunset" value="1" id="sunset" <?php if(get_option('hebdate_sunset')==1) echo('checked="checked"'); ?>/><?php _e('Transfer hebrew date at sunset','hebdate');?>  – 
+	<input type="checkbox" name="hebdate_sunset" value="1" id="sunset" <?php if(get_option('hebdate_sunset')==1) echo('checked="checked"'); ?>/><?php _e('Transfer hebrew date at sunset','hebdate');?>  –
 	<?php _e('latitude','hebdate')?>: <input type="text" name="latitude" value="<?php echo get_option('latitude')?>" onfocus="sunset.checked=true" size="6">
 	<?php _e('longitude','hebdate')?>: <input type="text" name="longitude" value="<?php echo get_option('longitude')?>" onfocus="sunset.checked=true" size="6">
 	<p><?php printf(__('You can to find the longitude and the latitude via %s, via %s or via %s.','hebdate'),
@@ -138,7 +138,7 @@ function hebdate_options() {
 	</td>
 	<tr valign="top">
 	<th scope="row"><?php _e('Current Hebrew date','hebdate')?></th>
-	<td>	
+	<td>
 	<?php printf(__('if you want to add the hebrew date of today than you need to add %s in theme code where you want. ','hebdate'),'<code>&lrm;&lt;?php today_hebdate() ?&gt;&lrm;</code>')?>
 	</td></tr>
 	</tr>
@@ -147,7 +147,7 @@ function hebdate_options() {
     	<input type="submit" class="button-primary" value="<?php _e('Save Changes') ?>" />
    	</p>
 	</form>
-	</div><?php 
+	</div><?php
 }
 
 //get Julian date and return true if its happen in leap hebrew year
@@ -178,12 +178,12 @@ function sunset($date){
 		list($mon,$day,$year)=explode('/',$date);
 	}
 	$date=$hour.':'.$min.':'.$sec.' '.$year.'-'.$mon.'-'.$day;
-	return $date;	
+	return $date;
 }
 // add options to menu
 function hebdate_admin() {
   add_options_page(__('Hebrew Date Options', 'hebdate'), __('Hebrew Date', 'hebdate'), 'manage_options', 'wordpress-hebrew-date', 'hebdate_options');
-  add_action( 'admin_init', 'register_settings' );	
+  add_action( 'admin_init', 'register_settings' );
 }
 // register settings
 function register_settings(){
@@ -225,10 +225,10 @@ class Hebdate_Widget extends WP_Widget {
 		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Today', 'hebdate' );
 		?>
 		<p>
-		<label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php _e( 'Title:' ); ?></label> 
+		<label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php _e( 'Title:' ); ?></label>
 		<input class="widefat" id="<?php echo $this->get_field_id( 'title' ); ?>" name="<?php echo $this->get_field_name( 'title' ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>">
 		</p>
-		<?php 
+		<?php
 	}
 
 	public function update( $new_instance, $old_instance ) {
@@ -238,7 +238,7 @@ class Hebdate_Widget extends WP_Widget {
 		return $instance;
 	}
 
-} 
+}
 function register_hebdate_widget() {
     register_widget( 'Hebdate_Widget' );
 }
