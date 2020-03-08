@@ -3,8 +3,8 @@ Contributors: hatul
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4HTHWS3LGDDPJ
 Tags: hebrew, date, jewish
 Requires at least: 2.0
-Tested up to: 4.7
-Stable tag: 1.3.2
+Tested up to: 5.4
+Stable tag: 1.3.4
 
 Convert dates in wordpress to Hebrew dates.
 
@@ -33,6 +33,11 @@ You can add widget to the sidebar for show the hebrew date of today.
 3. Widget
 
 == Changelog ==
+
+= 1.3.4 =
+* fix today_hebDate function and add return_today_hebDate function.
+= 1.3.3 =
+* Improve shortcode
 = 1.3.2 =
 * Fix more leap year bug
 = 1.3.1 =
