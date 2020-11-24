@@ -3,7 +3,7 @@ Contributors: hatul
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4HTHWS3LGDDPJ
 Tags: hebrew, date, jewish
 Requires at least: 2.0
-Tested up to: 5.4
+Tested up to: 5.6
 Stable tag: 1.3.4
 
 Convert dates in wordpress to Hebrew dates.

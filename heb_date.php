@@ -3,7 +3,7 @@
 Plugin Name: Wordpress Hebrew Date
 Plugin URI: http://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 1.3.3
+Version: 1.3.4
 Author: Hatul
 Author URI: http://hatul.info
 License: GPL http://www.gnu.org/copyleft/gpl.html
@@ -70,12 +70,16 @@ function comment_hebDate($content) {
 }
 
 function today_hebDate(){
+  echo return_today_hebDate();
+}
+
+function return_today_hebDate(){
   #print hebrew date of today
   $today=current_time('mysql');
   //list($date, $time ) = explode( ' ', $today );
   return hebdate($today);
 }
-add_shortcode('today_hebdate', 'today_hebDate');
+add_shortcode('today_hebdate', 'return_today_hebDate');
 //include("admin.php");
 
 function hebdate_options() {
