@@ -3,9 +3,9 @@
 Plugin Name: Wordpress Hebrew Date
 Plugin URI: http://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 1.3.5
+Version: 1.3.6
 Author: Hatul
-Author URI: http://hatul.info
+Author URI: https://hatul.info
 License: GPL http://www.gnu.org/copyleft/gpl.html
 */
 
@@ -49,7 +49,7 @@ function the_hebDate($content) {
 }
 //formating Hebrew date by $str
 function format($str,$heb,$greg){
-  $str=str_replace('heb',$heb,$str);
+  $str=str_replace('heb', '<span class="hebdate">$heb</span>', $str);
   $str=str_replace('greg',$greg,$str);
   return $str;
 }
@@ -136,9 +136,9 @@ function hebdate_options() {
 	<?php _e('latitude','hebdate')?>: <input type="text" name="latitude" value="<?php echo get_option('latitude')?>" onfocus="sunset.checked=true" size="6">
 	<?php _e('longitude','hebdate')?>: <input type="text" name="longitude" value="<?php echo get_option('longitude')?>" onfocus="sunset.checked=true" size="6">
 	<p><?php printf(__('You can to find the longitude and the latitude via %s, via %s or via %s.','hebdate'),
-		'<a href="http://maps.google.com/">'.__('Google maps','hebdate').'</a>',
-			'<a href="http://whatsmylatlng.com/">whatsmylatlng</a>',
-			'<a href="http://www.batchgeo.com/lookup/">batchgeo</a>')?></p>
+		'<a href="https://maps.google.com/">'.__('Google maps','hebdate').'</a>',
+			'<a href="https://whatsmylatlng.com/">whatsmylatlng</a>',
+			'<a href="https://www.latlong.net/">LatLong.net</a>')?></p>
 	</td>
 	<tr valign="top">
 	<th scope="row"><?php _e('Current Hebrew date','hebdate')?></th>
