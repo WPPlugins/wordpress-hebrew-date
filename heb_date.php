@@ -3,7 +3,7 @@
 Plugin Name: Wordpress Hebrew Date
 Plugin URI: http://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 1.3.6
+Version: 1.3.6.1
 Author: Hatul
 Author URI: https://hatul.info
 License: GPL http://www.gnu.org/copyleft/gpl.html
@@ -49,7 +49,7 @@ function the_hebDate($content) {
 }
 //formating Hebrew date by $str
 function format($str,$heb,$greg){
-  $str=str_replace('heb', '<span class="hebdate">$heb</span>', $str);
+  $str=str_replace('heb', "<span class='hebdate'>$heb</span>", $str);
   $str=str_replace('greg',$greg,$str);
   return $str;
 }
