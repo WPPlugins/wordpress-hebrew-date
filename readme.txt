@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: hebrew, date, jewish
 Requires at least: 2.0
 Tested up to: 5.9
-Stable tag: 1.3.6.1
+Stable tag: 1.3.6.2
 
 Convert dates in wordpress to Hebrew dates.
 
@@ -34,12 +34,8 @@ You can add widget to the sidebar for show the hebrew date of today.
 
 == Changelog ==
 
-= 1.3.6.1 =
-* Fix span
-
-= 1.3.6 =
-* Add span with hebdate class on the hebrew date (thanks KosherJava)
-* Replace http to https links
+= 1.3.6.2 =
+* Replace http to https links (thanks KosherJava)
 * Replace batchgeo (not working) to LatLong.net
 
 = 1.3.5 =
