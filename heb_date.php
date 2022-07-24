@@ -1,12 +1,12 @@
 <?php
 /*
 Plugin Name: Wordpress Hebrew Date
-Plugin URI: http://hatul.info/hebdate/
+Plugin URI: https://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 1.3.6.2
+Version: 1.3.7
 Author: Hatul
 Author URI: https://hatul.info
-License: GPL http://www.gnu.org/copyleft/gpl.html
+License: GPL https://www.gnu.org/copyleft/gpl.html
 */
 
 function hebDate($sDate) {
@@ -36,7 +36,7 @@ function hebDate($sDate) {
   $sHebDate=$sJewDay.' '.$sJewMonth.' '.$sJewYear;
   $sHebDate=str_replace('"','״',$sHebDate);
   $sHebDate=str_replace('\'','׳',$sHebDate);
-  return $sHebDate;
+  return apply_filters('hebdate', $sHebDate);
 }
 
 function the_hebDate($content) {
