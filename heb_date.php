@@ -3,7 +3,7 @@
 Plugin Name: Wordpress Hebrew Date
 Plugin URI: https://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 2.0
+Version: 2.0.1
 Author: Hatul
 Author URI: https://hatul.info
 License: GPL https://www.gnu.org/copyleft/gpl.html
@@ -43,6 +43,15 @@ class Hebdate {
 		}
 
 		$lang = get_option('hebdate_lang');
+
+		if ($lang == 'site'){
+			if (get_locale() == 'he_IL'){
+				$lang = 'hebrew';
+			}
+			else {
+				$lang = 'english';
+			}
+		}
 
 		$gregorian_date = mysql2date('m-d-Y', $date);
 		list($mon, $day, $year) = explode('-', $gregorian_date);
@@ -213,9 +222,10 @@ class Hebdate {
 		<tr valign="top">
 		<th scope="row"><?php _e('Hebrew date language','hebdate')?></th>
 		<td>
-		<input type="radio" name="hebdate_lang" value="hebrew" <?php if (get_option('hebdate_lang') == 'hebrew') echo 'checked="checked"'; ?>/><?php _e('Hebrew', 'hebdate')?><br/>
-		<input type="radio" name="hebdate_lang" value="english" <?php if (get_option('hebdate_lang') == 'english') echo 'checked="checked"' ;?> /><?php _e('English', 'hebdate')?><br/>
-		<input type="radio" name="hebdate_lang" value="number" <?php if (get_option('hebdate_lang')=='number') echo 'checked="checked"';?> /><?php _e('Number', 'hebdate')?><br/>
+		<input type="radio" name="hebdate_lang" value="hebrew" <?php checked(get_option('hebdate_lang') == 'hebrew');?>><?php _e('Hebrew', 'hebdate')?><br/>
+		<input type="radio" name="hebdate_lang" value="english" <?php checked(get_option('hebdate_lang') == 'english');?> /><?php _e('English', 'hebdate')?><br/>
+		<input type="radio" name="hebdate_lang" value="number" <?php checked(get_option('hebdate_lang') == 'number');?> /><?php _e('Number', 'hebdate')?><br/>
+		<input type="radio" name="hebdate_lang" value="site" <?php checked(get_option('hebdate_lang') == 'site');?> /><?php _e('Site Language (For multi language site)', 'hebdate')?><br/>
 		</td>
 		</tr>
 		<tr valign="top">
