@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wordpress Hebrew Date\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-09-12 14:16+0300\n"
+"POT-Creation-Date: 2022-09-13 10:55+0300\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Amiad Bareli <amiadb [at] gmail>\n"
 "Language-Team: \n"
@@ -103,7 +103,7 @@ msgstr ""
 
 #: heb_date.php:246
 #, php-format
-msgid "if you want to add the hebrew date of today than you need to add %s in theme code where you want. "
+msgid "To display today's Hebrew date, add the widget or shortcode %s"
 msgstr ""
 
 #: heb_date.php:251

@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wordpress Hebrew Date\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-09-12 14:16+0300\n"
-"PO-Revision-Date: 2022-09-12 14:17+0300\n"
+"POT-Creation-Date: 2022-09-13 10:55+0300\n"
+"PO-Revision-Date: 2022-09-13 10:56+0300\n"
 "Last-Translator: Amiad B <translate AT hatul.info>\n"
 "Language-Team: Wordpress Hebrew Date team\n"
 "Language: he_IL\n"
@@ -114,11 +114,8 @@ msgstr "תאריך עברי נוכחי"
 
 #: heb_date.php:246
 #, php-format
-msgid ""
-"if you want to add the hebrew date of today than you need to add %s in theme "
-"code where you want. "
-msgstr ""
-"להצגת התאריך העברי הנוכחי הוסף %s לקוד התבנית, במקום שברצונך להציג אותו. "
+msgid "To display today's Hebrew date, add the widget or shortcode %s"
+msgstr "להצגת התאריך העברי של היום אפשר להשתמש בווידג׳ט או בשורטקוד %s"
 
 #: heb_date.php:251
 msgid "Save Changes"
@@ -143,3 +140,10 @@ msgstr "היום"
 #: heb_date.php:338
 msgid "Title:"
 msgstr ""
+
+#, php-format
+#~ msgid ""
+#~ "if you want to add the hebrew date of today than you need to add %s in "
+#~ "theme code where you want. "
+#~ msgstr ""
+#~ "להצגת התאריך העברי הנוכחי הוסף %s לקוד התבנית, במקום שברצונך להציג אותו. "

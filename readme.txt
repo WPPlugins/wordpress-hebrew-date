@@ -3,8 +3,8 @@ Contributors: hatul
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4HTHWS3LGDDPJ
 Tags: hebrew, date, jewish
 Requires at least: 2.0
-Tested up to: 6.0.1
-Stable tag: 2.0.1
+Tested up to: 6.1
+Stable tag: 2.0.2
 
 Convert dates in wordpress to Hebrew dates.
 
@@ -17,14 +17,14 @@ The hebrew date format able to change in options page of the plugin.
 You can add the shortcode `[today_hebdate]` in posts or pages for show the hebrew date of today.
 
 = Widget =
-You can add widget to the sidebar for show the hebrew date of today.
+You can add widget for show the hebrew date of today.
 
 == Installation ==
 
 1. Upload `wordpress-hebrew-date` directory to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
-3. (Optional) if you want to add the hebrew date of today than you need to add `<?php today_hebdate() ?>` where you want.
+3. (Optional) if you want to add the hebrew date of today than you can add the shortcode `[today_hebdate]` or the widget.
 
 == Screenshots ==
 
