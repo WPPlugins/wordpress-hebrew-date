@@ -3,7 +3,7 @@
 Plugin Name: Wordpress Hebrew Date
 Plugin URI: https://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 2.0.3
+Version: 2.0.4
 Author: Hatul
 Author URI: https://hatul.info
 License: GPL https://www.gnu.org/copyleft/gpl.html
@@ -279,7 +279,13 @@ class Hebdate {
 	function sunset($date){
 		$date = mysql2date("H-i-s-j-n-Y", $date);
 		list($hour, $min, $sec, $day, $mon, $year) = explode('-', $date);
-		$sunset = date_sunset(mktime($hour, $min, 0, $day, $mon, $year), SUNFUNCS_RET_STRING, get_option('latitude'), get_option('longitude'));
+		$suninfo = date_sun_info(mktime($hour, $min, 0, $day, $mon, $year), get_option('latitude'), get_option('longitude'));
+		
+		if (! $suninfo){
+			return $date;
+		}
+
+		$sunset = $suninfo['sunset'];
 		list($sunset_h, $sunset_m) = explode(':', $sunset);
 
 		if ($hour > $sunset_h || ($hour == $sunset_h && $min > $sunset_m)){
