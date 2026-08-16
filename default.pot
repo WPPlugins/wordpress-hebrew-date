@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wordpress Hebrew Date\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-07-28 16:14+0300\n"
+"POT-Creation-Date: 2022-09-12 10:56+0300\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Amiad Bareli <amiadb [at] gmail>\n"
 "Language-Team: \n"
@@ -12,109 +12,116 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-KeywordsList: __;_e\n"
 "X-Poedit-Basepath: .\n"
-"X-Generator: Poedit 1.8.2\n"
+"X-Generator: Poedit 3.1\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: heb_date.php:85
+#: heb_date.php:33
+msgid "Wordpress Hebrew Date requires the PHP calendar extension to be activated on the server to work properly."
+msgstr ""
+
+#: heb_date.php:177
 msgid "Hebrew date options"
 msgstr ""
 
-#: heb_date.php:92
+#: heb_date.php:184
 msgid "Please donate to me so I can continue developing this plugin"
 msgstr ""
 
-#: heb_date.php:97
+#: heb_date.php:189
 msgid "Hebrew date format"
 msgstr ""
 
-#: heb_date.php:109
+#: heb_date.php:201
 msgid "Custom:"
 msgstr ""
 
-#: heb_date.php:111
+#: heb_date.php:203
 msgid "Use \"heb\" for Hebrew date and \"greg\" for Gregorian date. Click &#8220;Save Changes&#8221; to update sample output."
 msgstr ""
 
-#: heb_date.php:112
+#: heb_date.php:204
 #, php-format
 msgid "The Gregorian date format able to change in %s."
 msgstr ""
 
-#: heb_date.php:112
+#: heb_date.php:204
 msgid "General Settings"
 msgstr ""
 
-#: heb_date.php:118
+#: heb_date.php:210
 msgid "Hide the letter of Alafim"
 msgstr ""
 
-#: heb_date.php:121
+#: heb_date.php:213
 msgid "Hebrew date language"
 msgstr ""
 
-#: heb_date.php:123
+#: heb_date.php:215
 msgid "Hebrew"
 msgstr ""
 
-#: heb_date.php:124
+#: heb_date.php:216
 msgid "English"
 msgstr ""
 
-#: heb_date.php:125
+#: heb_date.php:217
 msgid "Number"
 msgstr ""
 
-#: heb_date.php:129
+#: heb_date.php:221
 msgid "Sunset"
 msgstr ""
 
-#: heb_date.php:131
+#: heb_date.php:223
 msgid "Transfer hebrew date at sunset"
 msgstr ""
 
-#: heb_date.php:132
+#: heb_date.php:224
 msgid "latitude"
 msgstr ""
 
-#: heb_date.php:133
+#: heb_date.php:225
 msgid "longitude"
 msgstr ""
 
-#: heb_date.php:134
+#: heb_date.php:226
 #, php-format
 msgid "You can to find the longitude and the latitude via %s, via %s or via %s."
 msgstr ""
 
-#: heb_date.php:135
+#: heb_date.php:227
 msgid "Google maps"
 msgstr ""
 
-#: heb_date.php:140
+#: heb_date.php:233
 msgid "Current Hebrew date"
 msgstr ""
 
-#: heb_date.php:142
+#: heb_date.php:235
 #, php-format
 msgid "if you want to add the hebrew date of today than you need to add %s in theme code where you want. "
 msgstr ""
 
-#: heb_date.php:147
+#: heb_date.php:240
 msgid "Save Changes"
 msgstr ""
 
-#: heb_date.php:185
+#: heb_date.php:288
 msgid "Hebrew Date Options"
 msgstr ""
 
-#: heb_date.php:185 heb_date.php:210
+#: heb_date.php:288 heb_date.php:309
 msgid "Hebrew Date"
 msgstr ""
 
-#: heb_date.php:211
+#: heb_date.php:310
 msgid "Show hebrew date of today"
 msgstr ""
 
-#: heb_date.php:225
+#: heb_date.php:324
 msgid "Today"
 msgstr ""
 
+#: heb_date.php:327
+msgid "Title:"
+msgstr ""

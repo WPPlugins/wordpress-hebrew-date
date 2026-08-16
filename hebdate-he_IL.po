@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Wordpress Hebrew Date\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-07-28 16:14+0300\n"
-"PO-Revision-Date: 2015-07-28 16:15+0300\n"
+"POT-Creation-Date: 2022-09-12 10:56+0300\n"
+"PO-Revision-Date: 2022-09-12 11:02+0300\n"
 "Last-Translator: Amiad B <translate AT hatul.info>\n"
 "Language-Team: Wordpress Hebrew Date team\n"
 "Language: he_IL\n"
@@ -12,29 +12,36 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 1.8.2\n"
+"X-Generator: Poedit 3.1\n"
 "X-Poedit-KeywordsList: __;_e\n"
 "X-Poedit-Basepath: .\n"
 "X-Poedit-SearchPath-0: /opt/lampp/htdocs/wp/wp-content/plugins/wordpress-"
 "hebrew-date\n"
 
-#: heb_date.php:85
+#: heb_date.php:33
+msgid ""
+"Wordpress Hebrew Date requires the PHP calendar extension to be activated on "
+"the server to work properly."
+msgstr ""
+"תוסף התאריך העברי דורש את ההרחבה calendar של PHP מופעלת בשרת כדי לעבוד כראוי."
+
+#: heb_date.php:177
 msgid "Hebrew date options"
 msgstr "אפשרויות תאריך עברי"
 
-#: heb_date.php:92
+#: heb_date.php:184
 msgid "Please donate to me so I can continue developing this plugin"
 msgstr "אנא תרום כדי שאוכל להמשיך לפתח את התוסף"
 
-#: heb_date.php:97
+#: heb_date.php:189
 msgid "Hebrew date format"
 msgstr "מבנה תאריך עברי"
 
-#: heb_date.php:109
+#: heb_date.php:201
 msgid "Custom:"
 msgstr "מותאם אישית:"
 
-#: heb_date.php:111
+#: heb_date.php:203
 msgid ""
 "Use \"heb\" for Hebrew date and \"greg\" for Gregorian date. Click &#8220;"
 "Save Changes&#8221; to update sample output."
@@ -42,89 +49,93 @@ msgstr ""
 "השתמש ב־\"heb\" לייצוג תאריך עברי וב־\"greg\" לייצוג תאריך לועזי. שמירת "
 "ההגדרות מעדכנת את התצוגה המקדימה."
 
-#: heb_date.php:112
+#: heb_date.php:204
 #, php-format
 msgid "The Gregorian date format able to change in %s."
 msgstr "ניתן לשנות את מבנה התאריך הלועזי ב%s."
 
-#: heb_date.php:112
+#: heb_date.php:204
 msgid "General Settings"
 msgstr "הגדרות כלליות"
 
-#: heb_date.php:118
+#: heb_date.php:210
 msgid "Hide the letter of Alafim"
 msgstr "הסתר את אות האלפים"
 
-#: heb_date.php:121
+#: heb_date.php:213
 msgid "Hebrew date language"
 msgstr "שפת התאריך העברי"
 
-#: heb_date.php:123
+#: heb_date.php:215
 msgid "Hebrew"
 msgstr "עברית"
 
-#: heb_date.php:124
+#: heb_date.php:216
 msgid "English"
 msgstr "אנגלית"
 
-#: heb_date.php:125
+#: heb_date.php:217
 msgid "Number"
 msgstr "מספר"
 
-#: heb_date.php:129
+#: heb_date.php:221
 msgid "Sunset"
 msgstr "שקיעה"
 
-#: heb_date.php:131
+#: heb_date.php:223
 msgid "Transfer hebrew date at sunset"
 msgstr "עבור תאריך עברי בשקיעה"
 
-#: heb_date.php:132
+#: heb_date.php:224
 msgid "latitude"
 msgstr "קו רוחב"
 
-#: heb_date.php:133
+#: heb_date.php:225
 msgid "longitude"
 msgstr "קו אורך"
 
-#: heb_date.php:134
+#: heb_date.php:226
 #, php-format
 msgid ""
 "You can to find the longitude and the latitude via %s, via %s or via %s."
 msgstr "אפשר למצוא את קו האורך והרוחב דרך %s, דרך %s או דרך %s."
 
-#: heb_date.php:135
+#: heb_date.php:227
 msgid "Google maps"
 msgstr "גוגל מפות"
 
-#: heb_date.php:140
+#: heb_date.php:233
 msgid "Current Hebrew date"
 msgstr "תאריך עברי נוכחי"
 
-#: heb_date.php:142
+#: heb_date.php:235
 #, php-format
 msgid ""
 "if you want to add the hebrew date of today than you need to add %s in theme "
 "code where you want. "
 msgstr ""
-"להצגת התאריך העברי הנוכחי הוסף %s לקוד התבנית, במקום שברצונך להציג אותו."
+"להצגת התאריך העברי הנוכחי הוסף %s לקוד התבנית, במקום שברצונך להציג אותו. "
 
-#: heb_date.php:147
+#: heb_date.php:240
 msgid "Save Changes"
 msgstr "שמור שינויים"
 
-#: heb_date.php:185
+#: heb_date.php:288
 msgid "Hebrew Date Options"
 msgstr "אפשרויות תאריך עברי"
 
-#: heb_date.php:185 heb_date.php:210
+#: heb_date.php:288 heb_date.php:309
 msgid "Hebrew Date"
 msgstr "תאריך עברי"
 
-#: heb_date.php:211
+#: heb_date.php:310
 msgid "Show hebrew date of today"
 msgstr "הצגת התאריך העברי היום"
 
-#: heb_date.php:225
+#: heb_date.php:324
 msgid "Today"
 msgstr "היום"
+
+#: heb_date.php:327
+msgid "Title:"
+msgstr ""
