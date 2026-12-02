@@ -3,7 +3,7 @@
 Plugin Name: WP Hebrew Date
 Plugin URI: https://hatul.info/hebdate/
 Description: Convert dates in wordpress to Hebrew dates.
-Version: 2.0.5
+Version: 2.1
 Author: Hatul
 Author URI: https://hatul.info
 License: GPL https://www.gnu.org/copyleft/gpl.html
@@ -24,10 +24,10 @@ class Hebdate {
 
 		register_activation_hook(__FILE__, [$this, 'init_hebdate']);
 	
-		add_filter('get_comment_date', [$this, 'comment_hebDate']);
-		add_filter('the_date', [$this, 'the_hebdate']);
-		add_filter('get_the_time', [$this, 'the_hebdate']);
-		add_filter('get_the_date', [$this, 'the_hebdate']);
+		add_filter('get_comment_date', [$this, 'comment_hebdate'], 10, 3);
+		add_filter('the_date', [$this, 'the_hebdate'], 10, 3);
+		add_filter('get_the_time', [$this, 'the_hebdate'], 10, 3);
+		add_filter('get_the_date', [$this, 'the_hebdate'], 10, 3);
 	}
 
 	function show_admin_error(){
@@ -38,11 +38,10 @@ class Hebdate {
 		// Returns string of Hebrew Date by hebdate_lang
 
 		// transfer date at the sunset
-		if (strpos($date, ':') !== false && get_option('hebdate_sunset') == 1){
-			$date = $this->sunset($date);
+		if (strpos($date, ':') !== false && get_option('hebdate_sunset') == 1){$date = $this->sunset($date);
 		}
 
-		$lang = get_option('hebdate_lang');
+		$lang = get_option('hebdate_lang', 'hebrew');
 
 		if ($lang == 'site'){
 			if (get_locale() == 'he_IL'){
@@ -53,26 +52,24 @@ class Hebdate {
 			}
 		}
 
-		$gregorian_date = mysql2date('m-d-Y', $date);
-		list($mon, $day, $year) = explode('-', $gregorian_date);
-		$juldate = gregoriantojd($mon, $day, $year);
+		$gregorian_date = mysql2date('m-d-Y',$date);
+		list($mon,$day, $year) = explode('-',$gregorian_date);
+		$juldate = gregoriantojd($mon, $day,$year);
 
-		$hebdate = jdtojewish($juldate, $lang == 'hebrew', CAL_JEWISH_ADD_GERESHAYIM + CAL_JEWISH_ADD_ALAFIM_GERESH);
+		$hebdate = jdtojewish($juldate,$lang == 'hebrew', CAL_JEWISH_ADD_GERESHAYIM + CAL_JEWISH_ADD_ALAFIM_GERESH);
 
 		if ($lang =='number'){
 			return $hebdate;
 		}
 
 		if ($lang == 'english'){
-			list($tmp, $enday, $enyear) = explode('/', $hebdate);
+			list($tmp,$enday, $enyear) = explode('/',$hebdate);
 			$enmon = jdmonthname($juldate, 4);
 
 			// replace Adar
-			if ($enmon == "AdarI" && $this->hasLeapYear($juldate)){
-				$enmon = 'Adar A';
+			if ($enmon == "AdarI" && $this->hasLeapYear($juldate)){$enmon = 'Adar A';
 			}
-			elseif ($enmon == "AdarI" && !$this->hasLeapYear($juldate)){
-				$enmon = 'Adar';
+			elseif ($enmon == "AdarI" && !$this->hasLeapYear($juldate)){$enmon = 'Adar';
 			}
 			elseif ($enmon == "AdarII") {
 				$enmon = 'Adar B';
@@ -84,22 +81,20 @@ class Hebdate {
 		$hebdate = iconv("windows-1255", "UTF-8", $hebdate);
 
 		$hebdate = str_replace(array('אדר ב', 'אדר א'), array('אדרב', 'אדרא'), $hebdate);
-		list($heb_day, $heb_month, $heb_year) = explode(' ', $hebdate);
+		list($heb_day,$heb_month, $heb_year) = explode(' ',$hebdate);
 		
 		switch ($heb_month) {
 			case "אדר":
 			case "אדרא'":
 			case "'אדרא":
-				if ($this->hasLeapYear($juldate)){
-					$heb_month='אדר א׳';
+				if ($this->hasLeapYear($juldate)){$heb_month='אדר א׳';
 				}
 				break;
 
 			case "אדרב":
 			case "אדרב'":
 			case "'אדרב":
-				if ($this->hasLeapYear($juldate)){
-					$heb_month='אדר ב׳';
+				if ($this->hasLeapYear($juldate)){$heb_month='אדר ב׳';
 				}
 				break;
 
@@ -120,26 +115,24 @@ class Hebdate {
 		return apply_filters('hebdate', $hebdate);
 	}
 
-	function the_hebdate($date) {
+	function the_hebdate($date, $format = '',$post = null) {
 		// return the hebrew date of post
 
 		if ((! preg_match('/ |-|\/|\./', $date)) || strpos($date, ':') != false){
 			return $date;
 		}
 
-		global $post;
-		$post_date = $post->post_date;
-
-		if (! $post_date){
-			return $post_date; //if this draft not return hebrew date
+		$target_post = ($post instanceof WP_Post) ? $post : get_post($post);
+		if (! $target_post || empty($target_post->post_date)){
+			return ''; //if this draft or missing post, return empty
 		}
 
-		$hebdate = $this->hebdate($post_date);
-		return apply_filters('the_hebdate', $this->format($this->hebdate_format(), $hebdate, $date));
+		$hebdate = $this->hebdate($target_post->post_date);
+		return apply_filters('the_hebdate', $this->format($this->hebdate_format(), $hebdate,$date));
 	}
 
 	// formating Hebrew date by $str
-	function format($str, $heb, $greg){
+	function format($str, $heb,$greg){
 		$str = str_replace(['heb', 'greg'], [$heb, $greg] ,$str);
 
 		return apply_filters('hebdate_do_format', $str);
@@ -147,28 +140,30 @@ class Hebdate {
 
 	// return hebdate_format. if it is custom return hebdate_format_custom
 	function hebdate_format(){
-		$format = get_option('hebdate_format');
-		if ($format =='custom') {
-			$format = get_option('hebdate_format_custom');
+		$format = get_option('hebdate_format', 'heb (greg)');
+		if ($format =='custom') {$format = get_option('hebdate_format_custom');
 		}
 		return apply_filters('hebdate_format', $format);
 	}
 
 	// return the hebrew date of comment
-	function comment_hebdate($date) {
+	function comment_hebdate($date, $format = '',$comment = null) {
 		if (strpos($date, ':') !== false) {
 			return $date;
 		}
 
-		global $comment;
-		$comment_date = $comment->comment_date;
-		$hebdate = $this->hebdate($comment_date);
-		return apply_filters('comment_hebdate', $this->format($this->hebdate_format(), $hebdate, $date));
+		$target_comment = ($comment instanceof WP_Comment) ? $comment : get_comment($comment);
+		if (! $target_comment || empty($target_comment->comment_date)){
+			return $date;
+		}
+
+		$hebdate = $this->hebdate($target_comment->comment_date);
+		return apply_filters('comment_hebdate', $this->format($this->hebdate_format(), $hebdate,$date));
 	}
 
 	// print hebrew date of today
 	function today_hebdate(){
-		echo $this->return_today_hebDate();
+		echo $this->return_today_hebdate();
 	}
 
 	// return hebrew date of today
@@ -203,11 +198,11 @@ class Hebdate {
 			"heb – greg",
 			"greg – heb",
 			);
-		foreach ($formats as $format){
+		foreach ($formats as$format){
 		?>
-		<input type="radio" name="hebdate_format" value="<?php echo($format) ?>" <?php if ($this->hebdate_format() == $format) {echo('checked="checked"');} ?>/><?php echo $this->format($format, $this->hebdate($example), mysql2date(get_option('date_format'), $example));?><br/><?php } ?>
+		<input type="radio" name="hebdate_format" value="<?php echo esc_attr($format) ?>" <?php if ($this->hebdate_format() ==$format) {echo('checked="checked"');} ?>/><?php echo $this->format($format,$this->hebdate($example), mysql2date(get_option('date_format'),$example));?><br/><?php } ?>
 		<input type="radio" name="hebdate_format" value="custom" id="hebdate_format_custom_radio" <?php if (get_option('hebdate_format') == 'custom') {echo 'checked="checked"';}?>/><?php _e('Custom:')?>
-	<input type="text" name="hebdate_format_custom" value="<?php echo $this->hebdate_format();?>" onfocus="hebdate_format_custom_radio.checked=true" size="10" dir="ltr"/> <?php echo $this->format($this->hebdate_format(), $this->hebdate($example), mysql2date(get_option('date_format'), $example));?><br/>
+	<input type="text" name="hebdate_format_custom" value="<?php echo esc_attr($this->hebdate_format());?>" onfocus="hebdate_format_custom_radio.checked=true" size="10" dir="ltr"/> <?php echo $this->format($this->hebdate_format(),$this->hebdate($example), mysql2date(get_option('date_format'),$example));?><br/>
 		<p><?php _e('Use "heb" for Hebrew date and "greg" for Gregorian date. Click &#8220;Save Changes&#8221; to update sample output.', 'hebdate')?><br/>
 		<?php printf(__('The Gregorian date format able to change in %s.', 'hebdate'), '<a href="options-general.php">' . __('General Settings') . '</a>');?></p>
 		</td>
@@ -230,8 +225,8 @@ class Hebdate {
 		<th scope="row"><?php _e('Sunset', 'hebdate')?></th>
 		<td>
 		<input type="checkbox" name="hebdate_sunset" value="1" id="sunset" <?php if (get_option('hebdate_sunset') ==1 ) echo'checked="checked"'; ?>/><?php _e('Transfer hebrew date at sunset', 'hebdate');?>	–
-		<?php _e('latitude', 'hebdate')?>: <input type="text" name="latitude" value="<?php echo get_option('latitude')?>" onfocus="sunset.checked=true" size="6">
-		<?php _e('longitude', 'hebdate')?>: <input type="text" name="longitude" value="<?php echo get_option('longitude')?>" onfocus="sunset.checked=true" size="6">
+		<?php _e('latitude', 'hebdate')?>: <input type="text" name="latitude" value="<?php echo esc_attr(get_option('latitude'))?>" onfocus="sunset.checked=true" size="6">
+		<?php _e('longitude', 'hebdate')?>: <input type="text" name="longitude" value="<?php echo esc_attr(get_option('longitude'))?>" onfocus="sunset.checked=true" size="6">
 		<p><?php printf(__('You can to find the longitude and the latitude via %s, via %s or via %s.', 'hebdate'),
 			'<a href="https://maps.google.com/">'.__('Google maps','hebdate').'</a>',
 			'<a href="https://whatsmylatlng.com/">whatsmylatlng</a>',
@@ -255,8 +250,8 @@ class Hebdate {
 	// get Julian date and return true if its happen in leap hebrew year
 	function hasLeapYear($juldate) {
 		$hebdate = jdtojewish($juldate);
-		$hebyear = explode('/', $hebdate)[2];
-		return apply_filters('hebdate_hasLeapYear', jewishtojd(6, 1, $hebyear) != jewishtojd(7, 1, $hebyear));
+		$hebyear = explode('/',$hebdate)[2];
+		return apply_filters('hebdate_hasLeapYear', jewishtojd(6, 1, $hebyear) != jewishtojd(7, 1,$hebyear));
 	}
 
 	//if value is empty init its to default
@@ -275,28 +270,24 @@ class Hebdate {
 		}
 	}
 
-		//if the time after the sunset return tomorrow
+	//if the time after the sunset return tomorrow
 	function sunset($date) {
 		$dt = new DateTime($date, wp_timezone());
 
-		$lat = get_option('latitude');
-		$lng = get_option('longitude');
+		$lat = get_option('latitude');$lng = get_option('longitude');
 
-		if (! $lat || ! $lng) {
+		if (! is_numeric($lat) || ! is_numeric($lng)) {
 			return $date;
 		}
 
-		$suninfo = date_sun_info($dt->getTimestamp(), $lat, $lng);
+		$suninfo = date_sun_info($dt->getTimestamp(), (float) $lat, (float)$lng);
 		if (! $suninfo || ! isset($suninfo['sunset'])) {
 			return $date;
 		}
 
-		$sunset = new DateTime();
-		$sunset->setTimestamp($suninfo['sunset']);
-		$sunset->setTimezone(wp_timezone());
+		$sunset = new DateTime();$sunset->setTimestamp($suninfo['sunset']);$sunset->setTimezone(wp_timezone());
 
-		if ($dt > $sunset) {
-			$dt->modify('+1 day');
+		if ($dt > $sunset) {$dt->modify('+1 day');
 		}
 
 		return apply_filters('hebdate_sunset', $dt->format('Y-m-d H:i:s'));
@@ -311,7 +302,7 @@ class Hebdate {
 	// register settings
 	function register_settings(){
 		$settings = array('hebdate_lang', 'hebdate_format', 'hebdate_format_custom', 'hebdate_hide_alafim', 'hebdate_sunset', 'latitude', 'longitude');
-		foreach ($settings as $setting)
+		foreach ($settings as$setting)
 			register_setting('hebdate_settings', $setting);
 	}
 
@@ -330,17 +321,16 @@ class Hebdate_Widget extends WP_Widget {
 		);
 	}
 
-	public function widget( $args, $instance ) {
+	public function widget( $args,$instance ) {
 		echo $args['before_widget'];
 		if ( ! empty( $instance['title'] ) ) {
-			echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ). $args['after_title'];
+			echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ).$args['after_title'];
 		}
-		echo format(hebdate_format(), return_today_hebDate(), date(get_option('date_format')));
+		echo format(hebdate_format(), return_today_hebdate(), wp_date(get_option('date_format')));
 		echo $args['after_widget'];
 	}
 
-	public function form( $instance ) {
-		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Today', 'hebdate' );
+	public function form( $instance ) {$title = ! empty( $instance['title'] ) ?$instance['title'] : __( 'Today', 'hebdate' );
 		?>
 		<p>
 		<label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php _e( 'Title:' ); ?></label>
@@ -349,9 +339,8 @@ class Hebdate_Widget extends WP_Widget {
 		<?php
 	}
 
-	public function update( $new_instance, $old_instance ) {
-		$instance = array();
-		$instance['title'] = ( ! empty( $new_instance['title'] ) ) ? strip_tags( $new_instance['title'] ) : '';
+	public function update( $new_instance,$old_instance ) {
+		$instance = array();$instance['title'] = ( ! empty( $new_instance['title'] ) ) ? strip_tags( $new_instance['title'] ) : '';
 
 		return $instance;
 	}

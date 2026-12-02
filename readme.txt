@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: hebrew, date, jewish
 Requires at least: 2.0
 Tested up to: 7.2
-Stable tag: 2.0.5
+Stable tag: 2.1
 
 Convert dates in wordpress to Hebrew dates.
 
@@ -35,6 +35,8 @@ You can add widget for show the hebrew date of today.
 3. Widget
 
 == Changelog ==
+= 2.1 =
+* Improved PHP 8+ compatibility, timezone handling in the widget, coordinate validation, option defaults, and admin form escaping.
 = 2.0.5 =
 * Fix sunset bug
 = 2.0.4 =
